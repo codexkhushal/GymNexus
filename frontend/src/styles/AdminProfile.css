@@ -1,0 +1,110 @@
+/* --- NEW LAYOUT WRAPPER TO HOLD THE SIDEBAR --- */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #0d0d26; /* Deep midnight blue */
+  width: 100%;
+}
+
+/* Force the Sidebar to stay on top and not get squished */
+.admin-layout > :first-child {
+  z-index: 1000 !important;
+  flex-shrink: 0; 
+}
+
+/* --- ADMIN PROFILE WRAPPER --- */
+.profile-container {
+  flex: 1;
+  padding: 30px 40px;
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  z-index: 1;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  
+  /* THIS IS THE MAGIC FIX: Pushes the page right to make room for the Sidebar */
+  margin-left: 260px; 
+}
+
+/* If your sidebar is slightly wider or thinner, change the 260px above! */
+
+.profile-header { margin-bottom: 30px; }
+.profile-header h2 { margin: 0; font-size: 2rem; font-weight: 900; letter-spacing: 2px; color: #ffffff; }
+.profile-header h2 span { color: #f1c40f; }
+.profile-header p { margin: 5px 0 0 0; color: #a0a5b1; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;}
+
+/* --- UTILITIES --- */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px; padding: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  margin-bottom: 25px;
+}
+.glass-panel h3 { margin: 0 0 20px 0; color: #f1c40f; font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;}
+.text-center { text-align: center; }
+.mt-15 { margin-top: 15px; }
+
+/* --- GRID LAYOUT --- */
+.profile-grid { display: grid; grid-template-columns: 1fr 2.5fr; gap: 25px; }
+.bottom-profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+
+/* --- LEFT COLUMN: AVATAR & RBAC --- */
+.avatar-wrapper { position: relative; width: 140px; height: 140px; margin: 0 auto 20px auto; border-radius: 50%; border: 4px solid #f1c40f; overflow: hidden; box-shadow: 0 10px 25px rgba(241,196,15,0.2); }
+.profile-avatar { width: 100%; height: 100%; object-fit: cover; }
+.avatar-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; opacity: 0; transition: 0.3s; cursor: pointer; }
+.avatar-wrapper:hover .avatar-overlay { opacity: 1; }
+.avatar-overlay label { color: white; font-weight: 700; cursor: pointer; font-size: 0.9rem;}
+
+.profile-name { margin: 0 0 10px 0; font-size: 1.5rem; color: white; }
+.role-badge { display: inline-block; background: rgba(241,196,15,0.1); color: #f1c40f; padding: 5px 15px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; border: 1px solid rgba(241,196,15,0.3); }
+
+.permissions-section { margin-top: 30px; text-align: left; }
+.permissions-section h4 { color: #a0a5b1; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
+.permissions-list { display: flex; flex-direction: column; gap: 10px; }
+.permissions-list span { background: rgba(255,255,255,0.05); padding: 8px 15px; border-radius: 8px; font-size: 0.85rem; color: #d1d6e0; border: 1px solid rgba(255,255,255,0.05); }
+
+/* --- FORMS & INPUTS --- */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.input-wrapper label { display: block; color: #a0a5b1; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; font-weight: 600; }
+.input-wrapper input { width: 100%; height: 50px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 0 15px; color: white; font-family: 'Poppins', sans-serif; transition: 0.3s; box-sizing: border-box; }
+.input-wrapper input:focus { border-color: #f1c40f; outline: none; background: rgba(0,0,0,0.5); }
+
+/* --- PASSWORD METER --- */
+.strength-meter { display: flex; gap: 5px; margin-top: 10px; }
+.strength-bar { height: 6px; flex: 1; background: rgba(255,255,255,0.1); border-radius: 10px; transition: 0.4s; }
+.strength-bar.active.red { background: #e74c3c; box-shadow: 0 0 10px rgba(231,76,60,0.5); }
+.strength-bar.active.orange { background: #e67e22; box-shadow: 0 0 10px rgba(230,126,34,0.5); }
+.strength-bar.active.yellow { background: #f1c40f; box-shadow: 0 0 10px rgba(241,196,15,0.5); }
+.strength-bar.active.green { background: #2ecc71; box-shadow: 0 0 10px rgba(46,204,113,0.5); }
+.strength-text { font-size: 0.75rem; color: #a0a5b1; margin-top: 8px; font-weight: 500;}
+
+/* --- BUTTONS --- */
+.gold-btn { background: #f1c40f; color: #1a1a40; border: none; padding: 12px 30px; border-radius: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: 0.3s; }
+.gold-btn:hover:not(:disabled) { background: white; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,255,255,0.2); }
+.gold-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* --- SESSIONS & LOGS --- */
+.session-list, .audit-list { list-style: none; padding: 0; margin: 0; }
+.session-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 12px; margin-bottom: 15px; border-left: 4px solid transparent; }
+.session-item.current { border-left-color: #2ecc71; }
+.session-info strong { display: block; color: white; font-size: 0.95rem; margin-bottom: 5px;}
+.session-info span { font-size: 0.8rem; color: #a0a5b1; }
+.session-badge { background: rgba(46,204,113,0.1); color: #2ecc71; padding: 5px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; border: 1px solid rgba(46,204,113,0.2); }
+.revoke-btn { background: transparent; border: 1px solid rgba(231,76,60,0.5); color: #e74c3c; padding: 8px 15px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; transition: 0.3s; }
+.revoke-btn:hover { background: #e74c3c; color: white; }
+
+.audit-list li { padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 20px; align-items: center; }
+.audit-list li:last-child { border: none; }
+.audit-time { color: #f1c40f; font-size: 0.85rem; font-weight: 600; min-width: 140px; }
+.audit-list span:last-child { color: #d1d6e0; font-size: 0.9rem; }
+
+/* Responsive Adjustments */
+@media screen and (max-width: 1100px) {
+  .profile-grid, .bottom-profile-grid { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 900px) {
+  .profile-container { margin-left: 0; } /* Adjusts if your sidebar hides on mobile */
+}
