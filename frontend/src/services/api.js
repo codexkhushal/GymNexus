@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/api';
+// Change it to exactly this:
+const API_BASE_URL = 'https://gymnexus-backend.onrender.com/api';
 
-// 1. Create the base axios instance
 const api = axios.create({
   baseURL: API_BASE_URL
 });

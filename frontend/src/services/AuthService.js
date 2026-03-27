@@ -1,17 +1,17 @@
-import axios from 'axios';
-
-const API_URL = `${process.env.REACT_APP_API_URL || 'http://localhost:8080/api'}/auth/`;
+import api from './api'; // Make sure this path points to your api.js file!
 
 class AuthService {
-  // 1. Send Login Request to Spring Boot
+  // 1. Send Login Request to Spring Boot using our custom api instance
   async login(email, password) {
     try {
-      const response = await axios.post(API_URL + "login", {
+      // The 'api' instance already knows the base URL is the Render link, 
+      // so we just tell it the specific endpoint path: '/auth/login'
+      const response = await api.post('/auth/login', {
         email,
         password
       });
 
-      // 2. Response now contains { token, role } thanks to Task 1
+      // 2. Response now contains { token, role }
       if (response.data.token) {
         localStorage.setItem("userToken", response.data.token);
         localStorage.setItem("userRole", response.data.role);
